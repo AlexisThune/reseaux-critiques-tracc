@@ -27,3 +27,6 @@ __pycache__/
 .DS_Store
 .vscode/
 .env
+
+# Cartes de contrôle locales
+outputs/qa/

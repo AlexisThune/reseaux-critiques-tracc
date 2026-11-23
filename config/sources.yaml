@@ -1,3 +1,84 @@
 # Déclaration de chaque source de données. Rien n'est utilisé sans entrée vérifiée ici.
 # Champs : id, theme, producer, url, licence, format, accessed (AAAA-MM-JJ), verified (bool), notes
-sources: []
+sources:
+  - id: rte_lignes_aeriennes
+    theme: electricity
+    producer: RTE (via ODRÉ)
+    url: https://odre.opendatasoft.com/explore/dataset/lignes-aeriennes-rte-nv/
+    licence: Licence Ouverte v2.0 (Etalab)
+    format: API Opendatasoft / GeoJSON
+    accessed: 2026-11-23
+    verified: true
+    notes: >-
+      Données au 16/06/2026, SANS GÉOMÉTRIE (geometry null) : RTE a retiré les données GPS
+      de ses ouvrages « pour des raisons de sécurité publique ». Attributs seuls (tension, état).
+  - id: rte_lignes_souterraines
+    theme: electricity
+    producer: RTE (via ODRÉ)
+    url: https://odre.opendatasoft.com/explore/dataset/lignes-souterraines-rte-nv/
+    licence: Licence Ouverte v2.0 (Etalab)
+    format: API Opendatasoft / GeoJSON
+    accessed: 2026-11-23
+    verified: true
+    notes: Même restriction que les lignes aériennes (pas de géométrie).
+  - id: rte_postes
+    theme: electricity
+    producer: RTE (via ODRÉ)
+    url: https://odre.opendatasoft.com/explore/dataset/postes-electriques-rte/
+    licence: Licence Ouverte v2.0 (Etalab)
+    format: API Opendatasoft / GeoJSON
+    accessed: 2026-11-23
+    verified: true
+    notes: 5 042 sites, sans géométrie ; localisation limitée au champ « departement ».
+  - id: sncf_lignes_rfn
+    theme: rail
+    producer: SNCF Réseau
+    url: https://ressources.data.sncf.com/explore/dataset/formes-des-lignes-du-rfn/
+    licence: ODbL
+    format: API Opendatasoft / GeoJSON
+    accessed: 2026-11-23
+    verified: true
+    notes: >-
+      Géométrie disponible (1 638 tronçons). Dernière mise à jour 2022-03-24.
+      ODbL : toute base dérivée publiée doit rester sous ODbL (partage à l'identique).
+  - id: shom_cables_sous_marins
+    theme: submarine_cables
+    producer: SHOM (via EMODnet Human Activities)
+    url: https://ows.emodnet-humanactivities.eu/wfs (couche emodnet:shomcables)
+    licence: >-
+      CC BY 4.0 (fiche EMODnet 39ebe289-410b-4a5d-88a4-51bfcde538de, lue le 2026-11-23).
+      Attribution : « Data downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/).
+      Data originator: Cogea Srl » ; source nationale SHOM.
+    format: WFS / GeoJSON
+    accessed: 2026-11-23
+    verified: true
+    notes: >-
+      40 câbles dans l'emprise élargie de Marseille, plus 4 câbles électriques (couche pcablesshom).
+      Attributs pauvres (catcbl, status, inspireid) : pas de nom de système. Stations
+      d'atterrissement absentes : déduites des extrémités côtières des tracés (voir
+      landing_points_derived). NB : les Pays-Bas ont retiré leurs câbles de cette base
+      « pour des raisons de sécurité » (abstract EMODnet).
+  - id: landing_points_derived
+    theme: submarine_cables
+    producer: Dérivé de shom_cables_sous_marins (ce projet)
+    url: n/a (calcul)
+    licence: Hérite de shom_cables_sous_marins
+    format: calcul (extrémités de lignes regroupées à 300 m)
+    accessed: 2026-11-23
+    verified: true
+    notes: >-
+      Grappe principale ≈ 21 extrémités vers 5,372 E / 43,259 N (secteur Prado / Bonneveine,
+      cohérent avec la presse : SEA-ME-WE-6 au Prado, chambre de plage à Bonneveine).
+      Grappes secondaires = probablement des liaisons vers les îles (Frioul). Résultats publiés
+      agrégés uniquement.
+  - id: osm_power_lines
+    theme: electricity
+    producer: Contributeurs OpenStreetMap
+    url: https://www.openstreetmap.org (tags power=line / power=substation)
+    licence: ODbL
+    format: Overpass API / PBF
+    accessed: 2026-11-23
+    verified: false
+    notes: >-
+      NON UTILISÉ, PAR CHOIX. Permettrait techniquement de reconstituer le réseau RTE, mais
+      contournerait le retrait volontaire de ces données par RTE (sécurité publique). Voir README.

@@ -1,8 +1,8 @@
 # Zone d'étude et paramètres d'analyse — à modifier ici, jamais dans le code.
 zone:
-  name: "Marseille"
+  name: "Marseille – Fos – étang de Berre"
   # Emprise provisoire (EPSG:4326 : lon_min, lat_min, lon_max, lat_max) — à affiner
-  bbox_wgs84: [5.15, 43.15, 5.65, 43.45]
+  bbox_wgs84: [4.80, 43.15, 5.65, 43.60]   # de Fos / étang de Berre à La Ciotat
 crs:
   work: "EPSG:2154"   # Lambert-93
   web: "EPSG:4326"
