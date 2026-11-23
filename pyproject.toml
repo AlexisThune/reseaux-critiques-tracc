@@ -1,0 +1,39 @@
+[project]
+name = "convergence"
+version = "0.1.0"
+description = "Exposition croisée des réseaux critiques (électricité, rail, câbles sous-marins) aux aléas climatiques TRACC — zone de Marseille"
+authors = [
+    { name = "Alexis Thune" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "geopandas>=1.2.0",
+    "h3>=4.5.1",
+    "pyogrio>=0.13.0",
+    "pyyaml>=6.0.4",
+    "requests>=2.34.2",
+    "shapely>=2.2.0",
+]
+
+[project.scripts]
+convergence = "convergence.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

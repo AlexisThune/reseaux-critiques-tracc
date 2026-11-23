@@ -1,0 +1,29 @@
+# Notes de travail privées (contexte de candidature)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Données : on versionne les sources (config/sources.yaml), pas les fichiers
+data/raw/
+data/processed/
+*.gpkg
+*.nc
+*.tif
+*.zip
+
+# Sorties lourdes (la vidéo finale sera ajoutée explicitement si besoin)
+outputs/video/*.mp4
+!outputs/video/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Système / éditeur
+.DS_Store
+.vscode/
+.env

@@ -1,0 +1,3 @@
+# Déclaration de chaque source de données. Rien n'est utilisé sans entrée vérifiée ici.
+# Champs : id, theme, producer, url, licence, format, accessed (AAAA-MM-JJ), verified (bool), notes
+sources: []
